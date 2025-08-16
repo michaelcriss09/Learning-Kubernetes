@@ -1,0 +1,19 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: devops-project
+  labels:
+    app: pod-volumes
+spec:
+  containers:
+    - name: devops-container
+      image: michael2209/apache:1.0
+      volumeMounts:
+        - mountPath: /pod-volume
+          name: test-volume
+  volumes:
+    - name: test-volume
+      hostPath:
+        path: /data
+        type: DirectoryOrCreate

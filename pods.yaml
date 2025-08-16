@@ -1,0 +1,14 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: devops-project
+  labels:
+    app: devops-project
+spec:
+  containers:
+    - name: appcontainer
+      image: michael2209/apache:1.0
+      ports:
+        - name: project-port
+          containerPort: 80

@@ -1,0 +1,22 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-deployment
+  labels:
+    app: dev-dep
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: dev-dep
+  template:
+    metadata:
+      labels:
+        app: dev-dep
+    spec:
+      containers:
+        - name: dev-dep
+          image: michael2209/apache:1.0
+          ports:
+            - containerPort: 80
