@@ -7,7 +7,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: devops.devopsweb.pw
+    - host: # DNS HOST NAME
       http:
         paths:
           - path: /
@@ -17,4 +17,3 @@ spec:
                 name: deployment-svc
                 port:
                   number: 80
-
